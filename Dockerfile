@@ -15,11 +15,12 @@ COPY vite.config.ts tsconfig.json drizzle.config.ts ./
 COPY entrypoint.sh /entrypoint.sh
 RUN mkdir -p /app/data && chmod +x /entrypoint.sh
 
-RUN npm run build && rm -rf static .svelte-kit && npm prune --omit=dev --ignore-scripts
+RUN NODE_ENV=production npm run build && rm -rf static .svelte-kit && npm prune --omit=dev --ignore-scripts
 
 FROM node:24-bookworm-slim AS runtime
 
 WORKDIR /app
+ENV NODE_ENV=production
 
 COPY --from=build /app/package*.json ./
 COPY --from=build /app/node_modules ./node_modules
