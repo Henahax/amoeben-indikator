@@ -58,5 +58,10 @@
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
+	},
+	"overrides": {
+		"@esbuild-kit/core-utils": {
+			"esbuild": "0.25.12"
+		}
 	}
 }
